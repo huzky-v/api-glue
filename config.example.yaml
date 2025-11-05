@@ -1,0 +1,23 @@
+port: 8080
+#server listen port
+
+apis:
+  - name: S3 status 
+    path: /s3/stats
+    show_request_status: false
+    output:
+      dataIn: "${VPSStatus.data.megabytesIn | .2f } MB"  #getting data from VPSStatus API, getting data.megabytesIn
+      dataOut: "${VPSStatus.data.megabytesOut | .2f} MB"
+      bucketSize: "${S3Status.bytes / 1024 / 1024 | .2f} MB"
+      # The API GET http://localhost:8080/s3/status will return {dataIn: "12.00 MB", dataOut: "13.00 MB", bucketSize: "14.00 MB"}
+    requests:
+      - name: VPSStatus
+        method: GET
+        endpoint: https://vps.example1.com/your/api/endpoint
+        headers:
+          Authorization: Bearer your-token-here
+      - name: S3Status
+        method: GET
+        endpoint:  https://s3.example2.com/your/another/api/endpoint
+        headers:
+          Authorization: Bearer your-token-here
